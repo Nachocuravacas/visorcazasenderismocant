@@ -176,10 +176,8 @@
   </div>
 </div>
 
-<script>
-  document.write('<scr' + 'ipt src="https://unpkg.' + 'com/leaflet@1.9.4/dist/leaflet.js"></scr' + 'ipt>');
-  document.write('<scr' + 'ipt src="https://unpkg.' + 'com/topojson-client@3.1.0/dist/topojson-client.min.js"></scr' + 'ipt>');
-</script>
+<script src="https://unpkg.com"></script>
+<script src="https://unpkg.com"></script>
 
 <script>
 document.addEventListener('keydown', function(e) {
@@ -547,7 +545,9 @@ function cargarGpx() {
         map.invalidateSize();
         var esMovil = window.innerWidth <= 600;
         var opcionesZoom = esMovil
-          ? { padding:, maxZoom: 15 }
+        var opcionesZoom = esMovil
+  ? { padding:, maxZoom: 15 }
+  : { paddingTopLeft: L.point(30, 30), ...
           : { paddingTopLeft: L.point(30, 30), paddingBottomRight: L.point(340, 30), maxZoom: 15 };
         map.fitBounds(lineaPrincipal.getBounds(), opcionesZoom);
       }
