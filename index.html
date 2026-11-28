@@ -657,7 +657,7 @@ function evaluarRutaGpx() {
   }
 
   var sinMapaCotos = (capasPoligonos.length === 0);
-  var saleDeCotos = false;
+  var puntosFuera = 0;
 
   if (!sinMapaCotos) {
     for (var k = 0; k < coords.length; k++) {
@@ -670,6 +670,11 @@ function evaluarRutaGpx() {
           break;
         }
       }
+      if (!puntoCubierto) { puntosFuera++; }
+    }
+  }
+  var saleDeCotos = (puntosFuera > coords.length * 0.20);
+
       if (!puntoCubierto) { saleDeCotos = true; break; }
     }
   }
