@@ -675,10 +675,6 @@ function evaluarRutaGpx() {
   }
   var saleDeCotos = (puntosFuera > coords.length * 0.20);
 
-      if (!puntoCubierto) { saleDeCotos = true; break; }
-    }
-  }
-
   if (divAlerta) {
     divAlerta.style.display = 'block';
     var modal = document.getElementById('modalAlertaCaza');
