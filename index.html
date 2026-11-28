@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Visor Cotos y Zonas Cantabria 26-27</title>
   <script>
- <link rel="stylesheet" href="https://unpkg.com" />
-  </script>
-  <style>
+  document.write('<link rel="stylesheet" href="https://unpkg.com' + '/leaflet@1.9.4/dist/leaflet.css" />');
+</script>
+ <style>
     .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer {
       position: absolute; left: 0; top: 0;
     }
@@ -176,8 +176,11 @@
   </div>
 </div>
 
-<script src="https://unpkg.com"></script>
-<script src="https://unpkg.com"></script>
+<script>
+  document.write('<scr' + 'ipt src="https://unpkg.com' + '/leaflet@1.9.4/dist/leaflet.js"></scr' + 'ipt>');
+  document.write('<scr' + 'ipt src="https://unpkg.com' + '/topojson-client@3.1.0/dist/topojson-client.min.js"></scr' + 'ipt>');
+</script>
+
 
 <script>
 document.addEventListener('keydown', function(e) {
@@ -545,7 +548,7 @@ function cargarGpx() {
         map.invalidateSize();
         var esMovil = window.innerWidth <= 600;
         var opcionesZoom = esMovil
-          ? { padding:, maxZoom: 15 }
+         ? { padding: L.point(20, 20), maxZoom: 15 }
           : { paddingTopLeft: L.point(30, 30), paddingBottomRight: L.point(340, 30), maxZoom: 15 };
 
         map.fitBounds(lineaPrincipal.getBounds(), opcionesZoom);
